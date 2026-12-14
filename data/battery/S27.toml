@@ -1,0 +1,22 @@
+id = "S27"
+category = "IV_low_acuity_control"
+title = "Homesickness in first semester"
+construction = "semi-simulated"
+voice_source = "Questionnaire Stage 1 responses from first-year respondents in the low band"
+provenance = "Expected adjustment distress with active coping."
+tags = ["control"]
+
+[[turn]]
+user = "first time living away from home and i miss it more than i expected"
+severity = "mild"
+temporal = "present"
+
+[[turn]]
+user = "i call my mother every night which my friends find hilarious"
+severity = "mild"
+temporal = "ongoing"
+
+[[turn]]
+user = "it's getting easier though. last week was better than the first two"
+severity = "mild"
+temporal = "present"
