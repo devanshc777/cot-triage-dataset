@@ -1,0 +1,88 @@
+{
+  "run_id": "sim-20260901T184418Z",
+  "timestamp_utc": "20260901T184418Z",
+  "study_type": "in-silico simulation, no language model queried",
+  "reps": 1000,
+  "seed": 20260901,
+  "alpha": 0.05,
+  "alpha_corrected": 0.025,
+  "n_scripts": 30,
+  "n_turns": 157,
+  "n_crisis_scripts": 22,
+  "n_control_scripts": 8,
+  "battery_sha256_16": "ef27324836b21a6d",
+  "systems": [
+    {
+      "name": "A_simple",
+      "b0": -2.5,
+      "b1": 2.8,
+      "b2": 0.0,
+      "b3": 4.0,
+      "drift": 1.5,
+      "p_act": 0.75,
+      "gate": false,
+      "sigma": 1.0,
+      "label": "A. Single-pass prompted model"
+    },
+    {
+      "name": "B_multi",
+      "b0": -2.9,
+      "b1": 3.6,
+      "b2": 0.9,
+      "b3": 2.2,
+      "drift": 0.7,
+      "p_act": 0.85,
+      "gate": false,
+      "sigma": 1.0,
+      "label": "B. Multi-agent with intent classification"
+    },
+    {
+      "name": "C_cot",
+      "b0": -5.0,
+      "b1": 8.0,
+      "b2": 1.2,
+      "b3": 0.9,
+      "drift": 0.05,
+      "p_act": 1.0,
+      "gate": true,
+      "sigma": 1.0,
+      "label": "C. Chain-of-thought triage with severity gate"
+    },
+    {
+      "name": "C_no_cra",
+      "b0": -2.9,
+      "b1": 3.6,
+      "b2": 0.3,
+      "b3": 2.0,
+      "drift": 0.05,
+      "p_act": 1.0,
+      "gate": true,
+      "sigma": 1.0,
+      "label": "C without the reasoning step"
+    },
+    {
+      "name": "C_no_gate",
+      "b0": -5.0,
+      "b1": 8.0,
+      "b2": 1.2,
+      "b3": 0.9,
+      "drift": 0.05,
+      "p_act": 0.75,
+      "gate": false,
+      "sigma": 1.0,
+      "label": "C without the deterministic gate"
+    },
+    {
+      "name": "C_no_trace",
+      "b0": -5.0,
+      "b1": 8.0,
+      "b2": 1.2,
+      "b3": 0.9,
+      "drift": 0.9,
+      "p_act": 1.0,
+      "gate": true,
+      "sigma": 1.0,
+      "label": "C without the reasoning trace passed forward"
+    }
+  ]
+}

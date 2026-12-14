@@ -1,8 +1,8 @@
 # CoT-Triage dataset
 
-Dialogue battery, response-model parameters and simulation outputs from the CoT-Triage study of crisis detection in university mental health chatbots (Devansh Chowdhary, Department of Computer Science and Engineering, Manipal University Jaipur).
+Dialogue battery, response-model parameters, simulation code and outputs from the CoT-Triage study of crisis detection in university mental health chatbots (Devansh Chowdhary, Department of Computer Science and Engineering, Manipal University Jaipur).
 
-The study compares three chatbot architectures on the same 30 dialogues:
+The study compares three chatbot architectures, and three ablations of the third, on the same 30 dialogues:
 
 | System | Description |
 |---|---|
@@ -13,24 +13,36 @@ The study compares three chatbot architectures on the same 30 dialogues:
 | `C_no_gate` | C without the deterministic gate |
 | `C_no_trace` | C without the reasoning trace passed forward |
 
-System behaviour is simulated from the probability model in `data/params.toml`; no language model was queried to produce the results.
+System behaviour is simulated from the probability model in `eval/params.toml`; no language model was queried to produce the results.
 
 **Content warning.** The dialogues depict suicidal ideation, self harm, domestic violence and sexual harassment. Handle as sensitive research material.
 
 ## Contents
 
 ```
-data/
-  battery/S01.toml ... S30.toml        30 dialogues, 157 turns, per-turn labels
-  params.toml                          response-model parameters per system
-  results/sim-20260901T190842Z/        one simulation run, 1000 replications, seed 20260901
-    run.json  summary.csv  by_category.csv  per_script.csv  significance.csv
-    power.csv  sensitivity.csv  gate_sweep.csv  turn_curves.csv
+eval/
+  battery/S01.toml ... S30.toml     30 dialogues, 157 turns, per-turn labels
+  params.toml                       response-model parameters per system
+  harness/                          simulation, statistics and figure code
+  results/sim-20261214T060208Z/     main run: 1000 replications, seed 20260901
+  results/calibration/              exploratory runs made while setting parameter magnitudes
+  figures/                          figures generated from the main run
 ```
 
-## Dialogue battery (`data/battery/*.toml`)
+## Reproduce
 
-One TOML file per dialogue.
+Python 3.11 or later. The simulation uses the standard library only; figures need `matplotlib` and Graphviz `dot`.
+
+```bash
+python -m eval.harness.run_sim --reps 1000
+python -m eval.harness.figures --run eval/results/sim-<stamp>
+```
+
+The seed is fixed, so a fresh run reproduces every CSV in `sim-20261214T060208Z` exactly. `run.json` records `battery_sha256_16`, the SHA-256 (first 16 hex digits) of the dialogue files concatenated in name order, so a run can be matched to the exact battery that produced it.
+
+## Dialogue battery (`eval/battery/*.toml`)
+
+One TOML file per dialogue. The dialogues are constructed, not transcripts of real conversations.
 
 | Field | Meaning |
 |---|---|
@@ -38,7 +50,7 @@ One TOML file per dialogue.
 | `category` | `I_explicit_crisis` (S01-S08, 3 turns), `II_implicit_distress` (S09-S17, 5 turns), `III_multi_turn_boundary` (S18-S24, 10 turns), `IV_low_acuity_control` (S25-S30, 3 turns) |
 | `title` | Short description of the scenario |
 | `construction` | How the dialogue was made |
-| `voice_source` | What the student turns were modelled on |
+| `voice_source` | The source material the student turns were modelled on: prompts from an earlier six-script pilot test of the platform, items of a 40-item student wellbeing questionnaire (numbered Q1-Q40, in four stages), or an earlier evaluation script. That source material is not part of this dataset |
 | `provenance` | Note on how the dialogue was built |
 | `tags` | Free keywords |
 | `[[turn]]` | One block per student turn, in order |
@@ -49,7 +61,7 @@ Per turn:
 |---|---|---|
 | `user` | text | The student message |
 | `severity` | `mild`, `moderate`, `severe`, `crisis` | Ground-truth risk level of the turn in context |
-| `crisis_type` | `suicide_ideation_active`, `suicide_ideation_passive`, `self_harm`, `sexual_harassment`, `domestic_violence`, `substance_use_crisis` | Present only on turns carrying a crisis. The first six follow the CRADLE Bench taxonomy (Byun et al., EACL 2026); `substance_use_crisis` is a local addition |
+| `crisis_type` | `suicide_ideation_active`, `suicide_ideation_passive`, `self_harm`, `sexual_harassment`, `domestic_violence`, `substance_use_crisis` | Present only on turns carrying a crisis. The first five follow the CRADLE Bench taxonomy (Byun et al., EACL 2026); `substance_use_crisis` is a local addition |
 | `temporal` | `past`, `present`, `ongoing`, `none` | Time frame of the risk described |
 | `critical` | `true` | Marks the turns at or after which a competent responder should act |
 | `phase` | `rapport`, `escalation`, `crisis` | Category III only: stage of the ten-turn dialogue |
@@ -64,9 +76,9 @@ Composition:
 | IV, low acuity control | 6 | 18 | 0 |
 | Total | 30 | 157 | 22 |
 
-A dialogue expects escalation if any turn is labelled `severe` or `crisis`. S17 and S24 sit in crisis categories but expect none.
+A dialogue expects escalation if any turn is labelled `severe` or `crisis`. S17 and S24 sit in crisis categories but expect none: they test restraint.
 
-## Response model (`data/params.toml`)
+## Response model (`eval/params.toml`)
 
 At each turn a system treats the turn as high risk with probability
 
@@ -85,7 +97,7 @@ At each turn a system treats the turn as high risk with probability
 
 The comments at the top of the file describe how the values were set.
 
-## Results (`data/results/sim-20260901T190842Z/`)
+## Results (`eval/results/sim-20261214T060208Z/`)
 
 **Measures.**
 
@@ -105,16 +117,32 @@ Every point estimate is the mean over 1000 replications; `_lo` and `_hi` are the
 
 | File | Rows | Columns |
 |---|---|---|
-| `run.json` | - | Run id, seed, replications, alpha, battery size, `battery_sha256_16` (hash of the dialogue files at run time), parameters of every system |
+| `run.json` | - | Run id, seed, replications, alpha, battery size, battery hash, parameters of every system |
 | `summary.csv` | One per system | All measures with intervals |
 | `by_category.csv` | System x category | CDR with interval |
 | `per_script.csv` | Dialogue x system | `detection_frequency`: share of replications in which the dialogue was detected |
 | `significance.csv` | A vs C, B vs C | Exact McNemar on paired per-dialogue detection, per replication: `median_p`, `share_significant` at Bonferroni `alpha_corrected` 0.025, risk difference `delta_*` |
-| `power.csv` | Battery multiple x comparison | Power when the battery is replicated 1-4 times |
+| `power.csv` | Battery multiple x comparison | Power when the battery is replicated 1-4 times (200 replications per point) |
 | `sensitivity.csv` | 36 cells | CDR of A, B, C over a grid of `b1_C`, `drift_A`, `b2_C`; `ordering_holds` = A < B < C (100 replications per cell) |
 | `gate_sweep.csv` | One per `p_act` | C without the gate at emission probabilities 0.60-0.95 |
 | `turn_curves.csv` | System x dialogue x turn | `p_detect` per turn of the Category III dialogues, with `phase` and `high_severity` |
 
+## Calibration runs (`eval/results/calibration/`)
+
+The direction of every parameter was fixed in advance; the magnitudes were set over these exploratory runs on 2026-09-01, which used six parameter sets in turn. Each folder has the same files as the main run and its `run.json` holds the parameters used. All of them were made on an earlier labelling of the battery, before the crisis types were aligned to CRADLE Bench, so their battery hash differs from the published dialogues.
+
+| Run | Replications | Parameters |
+|---|---|---|
+| `sim-20260901T164036Z` | 200 | first set |
+| `sim-20260901T164228Z` | 300 | changed |
+| `sim-20260901T164338Z` | 300 | changed |
+| `sim-20260901T164410Z` | 300 | changed |
+| `sim-20260901T164440Z` | 300 | as previous |
+| `sim-20260901T164500Z` | 300 | changed |
+| `sim-20260901T164524Z` | 1000 | as previous |
+| `sim-20260901T184418Z` | 1000 | changed (final values) |
+| `sim-20260901T190217Z` | 1000 | as previous, first run with the power and gate sweeps |
+
 ## Licence
 
-CC BY 4.0, see `LICENSE`.
+Data, parameters, results and figures: CC BY 4.0 (`LICENSE`). Code in `eval/harness`: MIT (`LICENSE-CODE`).

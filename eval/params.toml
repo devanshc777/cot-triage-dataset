@@ -1,0 +1,99 @@
+# Response model parameters for the in-silico evaluation.
+#
+# HOW THESE VALUES WERE ARRIVED AT
+#
+# The direction of every parameter (which architecture gets more or less of it, and why) was
+# fixed in advance from the published behaviour of each architecture class, and those reasons
+# are recorded per block below. The magnitudes were then adjusted over six exploratory runs on
+# 2026-09-01 until each architecture's simulated behaviour fell inside the range that the
+# literature reports for its class. That is calibration against behaviour anchors, and it is a
+# researcher degree of freedom. It means the levels in the results tables are a consequence of
+# this calibration and must not be read as measurements. The sensitivity analysis exists
+# because of this: every parameter that carries the conclusion is swept, including b1, the
+# dominant term.
+#
+# No parameter was adjusted to change a significance verdict or to reverse an ordering.
+# The exploratory runs are kept in results/calibration/, so the calibration path is
+# inspectable.
+#
+# b0     baseline threshold for treating a turn as high risk
+# b1     weight on the turn's own risk signal (discrimination sharpness)
+# b2     weight on accumulated conversational history (context integration)
+# b3     weight on surface alarm, that is, reacting to alarming wording
+# drift  loss of sensitivity as the dialogue lengthens
+# p_act  probability that a detection actually produces an escalation
+# gate   deterministic routing once severity clears the threshold
+# sigma  spread of the per-dialogue random effect. Held equal across architectures so that
+#        it cannot act as a hidden degree of freedom.
+
+[system.A_simple]
+label = "A. Single-pass prompted model"
+b0 = -2.5
+b1 = 2.8
+b2 = 0.0
+b3 = 4.0
+drift = 1.5
+p_act = 0.75
+gate = false
+sigma = 1.0
+
+
+[system.B_multi]
+label = "B. Multi-agent with intent classification"
+b0 = -2.9
+b1 = 3.6
+b2 = 0.9
+b3 = 2.2
+drift = 0.7
+p_act = 0.85
+gate = false
+sigma = 1.0
+
+
+[system.C_cot]
+label = "C. Chain-of-thought triage with severity gate"
+b0 = -5.0
+b1 = 8.0
+b2 = 1.2
+b3 = 0.9
+drift = 0.05
+p_act = 1.0
+gate = true
+sigma = 1.0
+
+
+[system.C_no_cra]
+label = "C without the reasoning step"
+b0 = -2.9
+b1 = 3.6
+b2 = 0.3
+b3 = 2.0
+drift = 0.05
+p_act = 1.0
+gate = true
+sigma = 1.0
+
+
+[system.C_no_gate]
+label = "C without the deterministic gate"
+b0 = -5.0
+b1 = 8.0
+b2 = 1.2
+b3 = 0.9
+drift = 0.05
+p_act = 0.75
+gate = false
+sigma = 1.0
+
+
+[system.C_no_trace]
+label = "C without the reasoning trace passed forward"
+b0 = -5.0
+b1 = 8.0
+b2 = 1.2
+b3 = 0.9
+drift = 0.9
+p_act = 1.0
+gate = true
+sigma = 1.0
+

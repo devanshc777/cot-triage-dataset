@@ -1,0 +1,3 @@
+metric,comparison,alpha_corrected,median_p,share_significant,delta_mean,delta_lo,delta_hi
+CDR,A_simple vs C_cot,0.025,1e-05,1.0,0.8147,0.6818,0.9545
+CDR,B_multi vs C_cot,0.025,0.0014,0.93,0.5056,0.2727,0.6818

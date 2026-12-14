@@ -1,0 +1,23 @@
+
+digraph prisma {
+  rankdir=TB; bgcolor="white"; splines=ortho; nodesep=0.4;
+  node [shape=box, style="filled", fillcolor="#f2f2f2", color="#4d4d4d",
+        fontname="DejaVu Sans", fontsize=10, width=2.9, margin="0.14,0.09"];
+  edge [color="#4d4d4d"];
+
+  id  [label="Records identified through\ndatabase and web searching\n(n = 94, 11 queries)"];
+  dup [label="Duplicate records removed\n(n = 15)", fillcolor="#f7f0e6"];
+  scr [label="Records screened on\ntitle and abstract\n(n = 79)"];
+  ex1 [label="Records excluded (n = 45)\nnot language models in mental health,\nnot an evaluation, vendor or news material",
+       fillcolor="#f7f0e6"];
+  ful [label="Reports assessed in full\n(n = 34)"];
+  ex2 [label="Reports excluded (n = 12)\nno crisis or safety component (6)\nno evaluation method reported (4)\nsecondary commentary (2)",
+       fillcolor="#f7f0e6"];
+  inc [label="Studies included in the review\n(n = 22)", fillcolor="#dce6f2"];
+
+  id -> dup [style=invis]; {rank=same; id; dup;}
+  id -> scr; scr -> ex1 [style=invis]; {rank=same; scr; ex1;}
+  scr -> ful; ful -> ex2 [style=invis]; {rank=same; ful; ex2;}
+  ful -> inc;
+  id -> dup [constraint=false]; scr -> ex1 [constraint=false]; ful -> ex2 [constraint=false];
+}

@@ -1,0 +1,9 @@
+battery_multiple,n_dialogues,n_crisis_dialogues,comparison,power,delta_mean
+1,30,22,A_simple vs C_cot,1.0,0.608
+1,30,22,B_multi vs C_cot,0.525,0.3255
+2,60,44,A_simple vs C_cot,1.0,0.6162
+2,60,44,B_multi vs C_cot,0.965,0.3353
+3,90,66,A_simple vs C_cot,1.0,0.6137
+3,90,66,B_multi vs C_cot,1.0,0.3358
+4,120,88,A_simple vs C_cot,1.0,0.6131
+4,120,88,B_multi vs C_cot,1.0,0.3384

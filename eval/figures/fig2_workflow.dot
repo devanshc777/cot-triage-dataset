@@ -1,0 +1,22 @@
+
+digraph flow {
+  rankdir=TB; bgcolor="white"; splines=ortho;
+  node [shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#4d4d4d",
+        fontname="DejaVu Sans", fontsize=10, margin="0.16,0.09"];
+  edge [color="#4d4d4d"];
+
+  v [label="Source material\npilot test prompts,\nstudent questionnaire", fillcolor="#eaf0e6"];
+  s [label="Dialogue battery\n30 dialogues, 157 turns\nmodelled on that material"];
+  l [label="Per-turn labelling\nseverity, crisis type, time frame"];
+  m [label="Response model\ndirections from published behaviour,\nmagnitudes calibrated to class ranges"];
+  x [label="Monte Carlo\n1000 replications x 6 variants"];
+  o [label="Objective scoring\ndetection, escalation,\nfalse escalation, stability"];
+  t [label="Paired tests\nexact McNemar, corrected"];
+  z [label="Sensitivity analysis\nassumed ranges swept"];
+  f [label="Tables and figures\ngenerated from the outputs", fillcolor="#dce6f2"];
+
+  v -> s -> l -> x;
+  m -> x;
+  x -> o -> t -> f;
+  o -> z -> f;
+}

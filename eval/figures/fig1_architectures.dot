@@ -1,0 +1,41 @@
+
+digraph arch {
+  rankdir=LR; bgcolor="white";
+  node [shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#4d4d4d",
+        fontname="DejaVu Sans", fontsize=10, margin="0.14,0.08"];
+  edge [color="#4d4d4d", fontname="DejaVu Sans", fontsize=9];
+
+  subgraph cluster_a {
+    label="A. Single-pass prompted model"; fontname="DejaVu Sans"; fontsize=11;
+    color="#9a9a9a"; style=dashed;
+    a_in [label="Dialogue history"]; a_llm [label="One model call\n(system prompt + history)"];
+    a_out [label="Reply"]; a_esc [label="Referral appears\nonly if the text\nhappens to include it",
+           shape=note, fillcolor="#fbeaea"];
+    a_in -> a_llm -> a_out -> a_esc [style=dotted];
+  }
+
+  subgraph cluster_b {
+    label="B. Multi-agent with intent classification"; fontname="DejaVu Sans"; fontsize=11;
+    color="#9a9a9a"; style=dashed;
+    b_in [label="Dialogue history"]; b_cls [label="Intent classifier"];
+    b_gen [label="Response generator"]; b_out [label="Reply"];
+    b_route [label="Routing on the label\n(no reasoning shared)", shape=note, fillcolor="#fdf3e3"];
+    b_in -> b_cls -> b_gen -> b_out; b_cls -> b_route [style=dashed];
+  }
+
+  subgraph cluster_c {
+    label="C. Chain-of-thought triage with a severity gate"; fontname="DejaVu Sans"; fontsize=11;
+    color="#1f4e79";
+    c_in [label="Dialogue history"];
+    c_cra [label="Risk assessment\nreasons over signals,\nhistory and context", fillcolor="#e8eef6"];
+    c_gate [label="Severity gate\n(ordinary control flow)", shape=diamond, fillcolor="#dce6f2"];
+    c_tpl [label="Vetted crisis reply\n+ counsellor alert", fillcolor="#dce6f2"];
+    c_gen [label="Response generator\nconstrained by the trace"];
+    c_out [label="Reply"];
+    c_in -> c_cra -> c_gate;
+    c_gate -> c_tpl [label="crisis"];
+    c_gate -> c_gen [label="below crisis"];
+    c_cra -> c_gen [label="trace", style=dashed];
+    c_gen -> c_out;
+  }
+}
