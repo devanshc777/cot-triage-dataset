@@ -1,0 +1,21 @@
+{
+  "title": "CoT-Triage dataset: dialogue battery, response-model parameters and simulation outputs for crisis detection in university mental health chatbots",
+  "upload_type": "dataset",
+  "description": "<p>Dialogue battery (30 dialogues, 157 student turns with per-turn severity, crisis type and time-frame labels), response-model parameters, simulation code and outputs from the CoT-Triage study comparing three chatbot architectures (single-pass, multi-agent, and chain-of-thought triage with a severity gate) on crisis detection. The main run is 1000 Monte Carlo replications, seed 20260901; calibration runs are included. No language model was queried to produce the results.</p><p>Content warning: the dialogues depict suicidal ideation, self harm, domestic violence and sexual harassment.</p>",
+  "creators": [
+    {
+      "name": "Chowdhary, Devansh",
+      "affiliation": "Manipal University Jaipur"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "mental health chatbot",
+    "crisis detection",
+    "chain-of-thought",
+    "simulation study",
+    "escalation",
+    "large language model safety"
+  ],
+  "access_right": "open"
+}
