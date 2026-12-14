@@ -1,5 +1,9 @@
 # CoT-Triage dataset
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25179083.svg)](https://doi.org/10.5281/zenodo.25179083)
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25179083 (version 1.0). All versions: https://doi.org/10.5281/zenodo.25179082
+
 Dialogue battery, response-model parameters, simulation code and outputs from the CoT-Triage study of crisis detection in university mental health chatbots (Devansh Chowdhary, Department of Computer Science and Engineering, Manipal University Jaipur).
 
 The study compares three chatbot architectures, and three ablations of the third, on the same 30 dialogues:
